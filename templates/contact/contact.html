@@ -1,0 +1,195 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us // AETHER{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}" />
+
+<section class="contact-page-section">
+  <div class="ambient-orb orb-contact-left"></div>
+  <div class="ambient-orb orb-contact-right"></div>
+  <div class="grid-overlay"></div>
+  <div class="chrome-ring contact-ring-back"></div>
+
+  <div class="container relative-z">
+    <!-- Top Banner -->
+    <div class="liquid-hero-glass contact-hero-banner">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span class="current">Contact Us</span>
+      </nav>
+
+      <div class="contact-hero-row">
+        <div>
+          <div class="edition-pill">
+            <span class="pulse-dot"></span>
+            <span>Client Concierge &bull; Direct Line</span>
+          </div>
+          <h1 class="contact-main-title silver-gradient-text">Get in Touch</h1>
+          <p class="contact-main-sub">
+            Reach our engineering support desk, request wholesale or studio allocations, or schedule a hardware service intake.
+          </p>
+        </div>
+
+        <div class="response-sla-box">
+          <span class="sla-label">Avg. Response Time</span>
+          <strong class="sla-value">&lt; 4 Hours</strong>
+          <span class="sla-sub">Mon&ndash;Sat &bull; Global Desk</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Split Workspace: Form + Direct Channels -->
+    <div class="contact-split-grid">
+      <!-- Left: Liquid Glass Inquiry Form -->
+      <div class="liquid-hero-glass contact-form-card">
+        <h2 class="form-card-title">Send a Dispatch</h2>
+        <p class="form-card-desc">Select a department and include your order or serial number if applicable.</p>
+
+        <form id="contact-form" method="post" action="" class="contact-form" novalidate>
+          {% csrf_token %}
+
+          <div id="contact-alert" class="contact-alert hidden" role="alert"></div>
+
+          <!-- Topic Pills -->
+          <div class="form-field">
+            <span class="field-label">Inquiry Topic</span>
+            <div id="topic-pills" class="topic-pills-row">
+              <button type="button" class="topic-pill active" data-topic="Order & Dispatch">Order &amp; Dispatch</button>
+              <button type="button" class="topic-pill" data-topic="Hardware & Warranty">Hardware &amp; Warranty</button>
+              <button type="button" class="topic-pill" data-topic="Studio & Press">Studio &amp; Press</button>
+              <button type="button" class="topic-pill" data-topic="General">General</button>
+            </div>
+            <input type="hidden" id="id_topic" name="topic" value="Order & Dispatch" />
+          </div>
+
+          <div class="two-col-fields">
+            <div class="form-field">
+              <label for="id_full_name" class="field-label">Full Name</label>
+              <div class="input-glass-wrap">
+                <input id="id_full_name" name="full_name" type="text" placeholder="S M Mahfuz Hasan" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="id_email" class="field-label">Email Address</label>
+              <div class="input-glass-wrap">
+                <input id="id_email" name="email" type="email" placeholder="name@domain.com" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col-fields">
+            <div class="form-field">
+              <label for="id_order_ref" class="field-label">Order / Serial ID <span class="optional-tag">(Optional)</span></label>
+              <div class="input-glass-wrap">
+                <input id="id_order_ref" name="order_ref" type="text" placeholder="AE-2026-8841" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="id_studio" class="field-label">Preferred Studio</label>
+              <div class="input-glass-wrap">
+                <select id="id_studio" name="studio" class="glass-select-field">
+                  <option value="Tokyo">Tokyo — Minato-ku</option>
+                  <option value="Zurich">Zurich — Kreis 5</option>
+                  <option value="New York">New York — SoHo</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="label-row">
+              <label for="id_message" class="field-label">Message</label>
+              <span id="char-counter" class="char-counter">0 / 600</span>
+            </div>
+            <div class="input-glass-wrap">
+              <textarea
+                id="id_message"
+                name="message"
+                rows="5"
+                maxlength="600"
+                placeholder="Describe your request, hardware model, or shipping question..."
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-bottom-bar">
+            <label class="consent-check">
+              <input type="checkbox" id="id_consent" name="consent" required />
+              <span>I agree to receive a response regarding this inquiry.</span>
+            </label>
+
+            <button type="submit" id="contact-submit-btn" class="btn-solid contact-submit-btn">
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Direct Channels & Studio Hubs -->
+      <div class="contact-side-stack">
+        <div class="liquid-card channel-card">
+          <span class="section-kicker">Direct Channels</span>
+          <h2 class="side-card-title">Concierge Desk</h2>
+
+          <div class="channel-items">
+            <div class="channel-item">
+              <span class="channel-tag">Support</span>
+              <a href="mailto:concierge@aether.design" class="channel-value">concierge@aether.design</a>
+              <span class="channel-meta">Orders, returns, and serialized warranty intake</span>
+            </div>
+
+            <div class="channel-item">
+              <span class="channel-tag">Press &amp; Archive</span>
+              <a href="mailto:studio@aether.design" class="channel-value">studio@aether.design</a>
+              <span class="channel-meta">Editorial loans, industrial specs, and collaborations</span>
+            </div>
+
+            <div class="channel-item">
+              <span class="channel-tag">Voice Line</span>
+              <span class="channel-value">+41 44-580-0420</span>
+              <span class="channel-meta">Priority hardware assistance</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="liquid-card hubs-card">
+          <span class="section-kicker">Global Studios</span>
+          <h3 class="hubs-title">Showrooms &amp; Service</h3>
+
+          <ul class="hubs-list">
+            <li>
+              <div>
+                <strong>Tokyo</strong>
+                <span>Minato-ku, Tokyo &bull; +81 3-5550-0194</span>
+              </div>
+              <span class="hub-badge">10:00&ndash;20:00 JST</span>
+            </li>
+            <li>
+              <div>
+                <strong>Zurich</strong>
+                <span>Kreis 5, Zurich &bull; +41 44-580-0420</span>
+              </div>
+              <span class="hub-badge">09:00&ndash;19:00 CET</span>
+            </li>
+            <li>
+              <div>
+                <strong>New York</strong>
+                <span>SoHo, New York &bull; +1 212-555-0148</span>
+              </div>
+              <span class="hub-badge">10:00&ndash;19:00 EST</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{% static 'js/contact.js' %}"></script>
+{% endblock %}

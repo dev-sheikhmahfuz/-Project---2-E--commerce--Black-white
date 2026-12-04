@@ -1,0 +1,175 @@
+{%extends 'base/base.html'%}
+{% load static %}
+{% block title %} {% endblock %}
+
+{% block body %} 
+
+
+ <!-- 2. HERO SECTION WITH LIQUID GLASS BANNER OVERLAY -->
+  <section class="hero-section">
+    <div class="ambient-orb orb-hero-left"></div>
+    <div class="ambient-orb orb-hero-right"></div>
+    <div class="grid-overlay"></div>
+    <div class="chrome-ring ring-outer"></div>
+    <div class="chrome-ring ring-inner"></div>
+
+    <div class="container relative-z">
+      <div class="hero-grid">
+        <!-- Main Floating Liquid Glass Hero Card -->
+        <div class="liquid-hero-glass hero-main-card">
+          <div class="edition-pill">
+            <span class="pulse-dot"></span>
+            <span>Series 04 // Monolith Edition</span>
+          </div>
+
+          <h1 class="hero-title silver-gradient-text">
+            Pure Form.<br />Liquid Precision.
+          </h1>
+
+          <p class="hero-subtitle">
+            Engineered from aerospace-grade brushed titanium, anodized obsidian aluminum, and acoustic sapphire glass. Designed for quiet permanence.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#catalog" class="btn-solid">Explore Collection</a>
+            <button type="button" id="hero-spotlight-btn" class="btn-glass">Flagship Spotlight</button>
+          </div>
+
+          <div class="hero-specs-grid">
+            <div>
+              <p class="spec-value">Grade 5</p>
+              <p class="spec-label">Brushed Titanium</p>
+            </div>
+            <div>
+              <p class="spec-value">48 Hrs</p>
+              <p class="spec-label">Acoustic Endurance</p>
+            </div>
+            <div>
+              <p class="spec-value">0.02mm</p>
+              <p class="spec-label">CNC Tolerance</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Floating Liquid Glass Product Spotlight Card -->
+        <div class="hero-side-wrap">
+          <div class="liquid-hero-glass hero-spotlight-card">
+            <div class="spotlight-top">
+              <span class="spotlight-kicker">Featured Release</span>
+              <span class="spotlight-price">$380 USD</span>
+            </div>
+
+            <div class="spotlight-media">
+              <img
+                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+                alt="AETHER Studio ANC Headphones"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/111115/E2E4E9?text=AETHER+STUDIO+ANC';"
+                class="spotlight-img"
+              />
+              <div class="spotlight-scrim"></div>
+              <div class="spotlight-caption">
+                <span class="caption-title">AETHER Studio ANC</span>
+                <span class="caption-sub">Brushed Silver</span>
+              </div>
+            </div>
+
+            <div class="spotlight-footer">
+              <div>
+                <h2 class="spotlight-title">Acoustic Reference 01</h2>
+                <p class="spotlight-desc">Lossless spatial drivers &amp; liquid-silicone seal</p>
+              </div>
+              <button type="button" id="spotlight-add-btn" class="btn-solid btn-sm">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FEATURE HIGHLIGHTS SECTION (LIQUID GLASS CARDS) -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <div class="liquid-card feature-card">
+          <div class="feature-icon-box">
+            <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+            </svg>
+          </div>
+          <h3 class="feature-title">Precision CNC Engineering</h3>
+          <p class="feature-desc">
+            Every chassis is milled from a single block of recycled aluminum or Grade-5 titanium and bead-blasted for a satin silver finish.
+          </p>
+        </div>
+
+        <div class="liquid-card feature-card">
+          <div class="feature-icon-box">
+            <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+            </svg>
+          </div>
+          <h3 class="feature-title">Global Express Dispatch</h3>
+          <p class="feature-desc">
+            Complimentary carbon-neutral courier delivery on orders over $250, dispatched in custom molded monochrome packaging.
+          </p>
+        </div>
+
+        <div class="liquid-card feature-card">
+          <div class="feature-icon-box">
+            <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h3 class="feature-title">2-Year Titanium Warranty</h3>
+          <p class="feature-desc">
+            Backed by our global hardware replacement guarantee and lifetime battery servicing program for uninterrupted performance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE PRODUCT CATALOG & FILTERING -->
+  <main id="catalog" class="catalog-section">
+    <div class="ambient-orb orb-catalog-center"></div>
+
+    <div class="container relative-z">
+      <div class="catalog-header">
+        <div>
+          <span class="section-kicker">Curated Archive</span>
+          <h2 class="section-title">Essential Objects</h2>
+        </div>
+
+        <div class="catalog-controls">
+          <div id="filter-pills" class="filter-pills">
+            <button type="button" data-cat="All" class="cat-pill active">All</button>
+            <button type="button" data-cat="Audio" class="cat-pill">Audio</button>
+            <button type="button" data-cat="Wearables" class="cat-pill">Wearables</button>
+            <button type="button" data-cat="Workspace" class="cat-pill">Workspace</button>
+            <button type="button" data-cat="Accessories" class="cat-pill">Accessories</button>
+          </div>
+
+          <select id="sort-select" class="sort-select" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Filter Status Bar -->
+      <div id="filter-status" class="filter-status hidden">
+        <span id="filter-status-text">Showing filtered items</span>
+        <button type="button" id="reset-filters-btn" class="reset-link">Reset filters</button>
+      </div>
+
+      <!-- Dynamic Product Grid -->
+      <div id="product-grid" class="product-grid"></div>
+    </div>
+  </main>
+  
+{% endblock %}
+
+ 
+
+  

@@ -1,0 +1,187 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}All Objects // AETHER{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{% static 'css/product.css' %}" />
+
+<section class="catalog-page-section">
+  <div class="ambient-orb orb-catalog-top"></div>
+  <div class="ambient-orb orb-catalog-bottom"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="container relative-z">
+    <!-- Page Header & Breadcrumb -->
+    <div class="catalog-hero-banner liquid-hero-glass">
+      <div class="catalog-hero-top">
+        <div>
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span>/</span>
+            <span class="current">All Objects</span>
+          </nav>
+          <h1 class="catalog-main-title silver-gradient-text">Complete Archive</h1>
+          <p class="catalog-main-sub">
+            Precision-milled acoustic instruments, titanium wearables, and minimalist workspace hardware.
+          </p>
+        </div>
+
+        <div class="catalog-stats-pill">
+          <span class="stat-count" id="total-catalog-count">12</span>
+          <span class="stat-text">Serialized Objects</span>
+        </div>
+      </div>
+
+      <!-- Search, Category & Finish Toolbar -->
+      <div class="catalog-toolbar">
+        <div class="catalog-search-box">
+          <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input
+            id="catalog-search-input"
+            type="text"
+            placeholder="Filter by object name, spec, or material..."
+            aria-label="Filter products"
+          />
+          <button type="button" id="clear-search-btn" class="clear-search-btn hidden" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="toolbar-right-controls">
+          <label class="stock-toggle-chip">
+            <input type="checkbox" id="in-stock-only" />
+            <span>In Stock Only</span>
+          </label>
+
+          <select id="catalog-sort-select" class="sort-select" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="newest">Sort: Newest Arrivals</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+          </select>
+
+          <div class="view-mode-group" role="group" aria-label="Grid layout toggle">
+            <button type="button" id="view-grid-btn" class="view-btn active" title="Grid View" aria-label="Grid View">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+            </button>
+            <button type="button" id="view-list-btn" class="view-btn" title="List View" aria-label="List View">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Layout: Sidebar Filters + Product Grid -->
+    <div class="catalog-workspace">
+      <!-- Filter Sidebar -->
+      <aside class="catalog-sidebar liquid-card">
+        <div class="sidebar-header">
+          <h2 class="sidebar-heading">Filters</h2>
+          <button type="button" id="sidebar-reset-btn" class="reset-link">Reset All</button>
+        </div>
+
+        <!-- Category Group -->
+        <div class="filter-group">
+          <h3 class="filter-group-title">Category</h3>
+          <div class="sidebar-cat-list" id="sidebar-cat-list">
+            <button type="button" data-cat="All" class="sidebar-cat-btn active">
+              <span>All Objects</span>
+              <span class="cat-count" data-count-for="All">12</span>
+            </button>
+            <button type="button" data-cat="Audio" class="sidebar-cat-btn">
+              <span>Audio</span>
+              <span class="cat-count" data-count-for="Audio">3</span>
+            </button>
+            <button type="button" data-cat="Wearables" class="sidebar-cat-btn">
+              <span>Wearables</span>
+              <span class="cat-count" data-count-for="Wearables">3</span>
+            </button>
+            <button type="button" data-cat="Workspace" class="sidebar-cat-btn">
+              <span>Workspace</span>
+              <span class="cat-count" data-count-for="Workspace">4</span>
+            </button>
+            <button type="button" data-cat="Accessories" class="sidebar-cat-btn">
+              <span>Accessories</span>
+              <span class="cat-count" data-count-for="Accessories">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Price Range Group -->
+        <div class="filter-group">
+          <div class="price-header-row">
+            <h3 class="filter-group-title">Max Price</h3>
+            <span class="price-readout" id="price-range-val">$500</span>
+          </div>
+          <input
+            type="range"
+            id="price-range-slider"
+            class="price-slider"
+            min="50"
+            max="500"
+            step="10"
+            value="500"
+            aria-label="Maximum price filter"
+          />
+          <div class="price-bounds">
+            <span>$50</span>
+            <span>$500</span>
+          </div>
+        </div>
+
+        <!-- Surface Finish Filter -->
+        <div class="filter-group">
+          <h3 class="filter-group-title">Finish</h3>
+          <div class="finish-filter-list" id="finish-filter-list">
+            <button type="button" data-finish="All" class="finish-chip active">All Finishes</button>
+            <button type="button" data-finish="Brushed Silver" class="finish-chip">
+              <span class="swatch swatch-silver"></span> Silver
+            </button>
+            <button type="button" data-finish="Obsidian Black" class="finish-chip">
+              <span class="swatch swatch-obsidian"></span> Obsidian
+            </button>
+            <button type="button" data-finish="Chalk White" class="finish-chip">
+              <span class="swatch swatch-white"></span> White
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Results Area -->
+      <div class="catalog-results-col">
+        <div class="results-meta-bar">
+          <p id="results-count-label" class="results-label">Showing 12 of 12 objects</p>
+          <div id="active-filter-tags" class="active-tags-wrap"></div>
+        </div>
+
+        <!-- Product Grid / List Container -->
+        <div id="all-products-grid" class="all-products-grid"></div>
+
+        <!-- Pagination Controls -->
+        <div id="pagination-bar" class="pagination-bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick-View Modal (Works standalone or alongside base modal) -->
+<div id="catalog-qv-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cat-qv-heading">
+  <div id="catalog-qv-overlay" class="modal-scrim"></div>
+  <div class="liquid-hero-glass modal-panel">
+    <button type="button" id="catalog-close-qv" class="modal-close-btn" aria-label="Close modal">&times;</button>
+    <div id="catalog-qv-content" class="modal-grid"></div>
+  </div>
+</div>
+
+<script src="{% static 'js/product.js' %}"></script>
+{% endblock %}

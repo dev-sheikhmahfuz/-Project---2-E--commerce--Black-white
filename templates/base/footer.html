@@ -1,0 +1,155 @@
+<!-- 5. PRO FOOTER -->
+  <footer class="pro-footer">
+    <div class="container">
+      <!-- Top Row: Brand, Links & Newsletter -->
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand-row">
+            <span class="footer-dot"></span>
+            <span class="footer-logo">AETHER</span>
+            <span class="status-badge">
+              <span class="status-led"></span>
+              Dispatch Online
+            </span>
+          </div>
+          <p class="footer-about">
+            Industrial minimalism crafted in black, white, and brushed silver. Engineered to outlast fleeting trends with serialized precision.
+          </p>
+          <p class="promo-callout">
+            Use promo code <code class="promo-code">SILVER10</code> at checkout for 10% off.
+          </p>
+          <div class="payment-pills" aria-label="Accepted payment methods">
+            <span class="pay-pill">256-Bit SSL</span>
+            <span class="pay-pill">Visa / MC</span>
+            <span class="pay-pill">Apple Pay</span>
+            <span class="pay-pill">Wire &amp; Express</span>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <div>
+            <h4 class="footer-col-heading">Collections</h4>
+            <ul class="footer-list">
+              <li><a href="#catalog" data-footer-cat="Audio">Acoustic Audio</a></li>
+              <li><a href="#catalog" data-footer-cat="Wearables">Titanium Wearables</a></li>
+              <li><a href="#catalog" data-footer-cat="Workspace">Desk Architecture</a></li>
+              <li><a href="#catalog" data-footer-cat="Accessories">Daily Carry</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-heading">Client Care</h4>
+            <ul class="footer-list">
+              <li><button type="button" data-toast="Complimentary express shipping on orders over $250.">Shipping Policy</button></li>
+              <li><button type="button" data-toast="30-day seamless returns in original packaging.">Returns &amp; Care</button></li>
+              <li><button type="button" data-toast="All hardware includes a 2-year titanium warranty.">2-Year Warranty</button></li>
+              <li><button type="button" id="footer-open-bag">View Shopping Bag</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-heading">Studios</h4>
+            <ul class="footer-list studio-list">
+              <li>
+                <span class="studio-city">Tokyo</span>
+                <span class="studio-detail">Minato-ku • +81 3-5550-0194</span>
+              </li>
+              <li>
+                <span class="studio-city">Zurich</span>
+                <span class="studio-detail">Kreis 5 • +41 44-580-0420</span>
+              </li>
+              <li>
+                <span class="studio-city">New York</span>
+                <span class="studio-detail">SoHo • concierge@aether.design</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-newsletter-col">
+          <h4 class="footer-col-heading">Private Dispatch</h4>
+          <p class="newsletter-copy">
+            Receive early access to numbered edition drops, firmware notes, and studio releases.
+          </p>
+          <form id="newsletter-form" class="newsletter-form">
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="name@domain.com"
+              aria-label="Email address for private dispatch"
+            />
+            <button type="submit" class="btn-solid btn-sm">Join</button>
+          </form>
+          <p class="newsletter-fineprint">Zero noise. Unsubscribe in one click.</p>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Copyright, Theme Switcher & Legal -->
+      <div class="footer-bottom-bar">
+        <p>&copy; 2026 AETHER Industrial Design Lab. All rights reserved.</p>
+        <div class="footer-meta-links">
+          <button type="button" id="footer-theme-btn" class="footer-theme-chip">
+            <span id="footer-theme-label">Mode: Dark</span>
+          </button>
+          <button type="button" data-toast="Privacy architecture & telemetry policy v4.2">Privacy</button>
+          <button type="button" data-toast="Terms of sale & hardware warranty terms">Terms</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. PRODUCT QUICK-VIEW MODAL (LIQUID GLASS) -->
+  <div id="quick-view-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qv-heading">
+    <div id="qv-overlay" class="modal-scrim"></div>
+    <div class="liquid-hero-glass modal-panel">
+      <button type="button" id="close-qv-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      <div id="quick-view-content" class="modal-grid"></div>
+    </div>
+  </div>
+
+  <!-- 7. SLIDE-OUT SHOPPING CART & CHECKOUT DRAWER -->
+  <div id="cart-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div id="cart-overlay" class="drawer-scrim"></div>
+    <aside class="liquid-nav cart-panel">
+      <div class="cart-header">
+        <div>
+          <h3 class="cart-title">Shopping Bag</h3>
+          <p id="cart-drawer-count" class="cart-subtitle">0 items selected</p>
+        </div>
+        <button type="button" id="close-cart-btn" class="icon-circle-btn" aria-label="Close shopping bag">&times;</button>
+      </div>
+
+      <div id="cart-items-container" class="cart-items"></div>
+
+      <div id="cart-footer" class="cart-footer">
+        <div class="promo-row">
+          <input id="promo-input" type="text" placeholder="Promo code (SILVER10)" aria-label="Promo code" />
+          <button type="button" id="apply-promo-btn" class="promo-apply-btn">Apply</button>
+        </div>
+
+        <div class="totals-box">
+          <div class="total-line muted">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="val-strong">$0.00</span>
+          </div>
+          <div id="discount-row" class="total-line discount hidden">
+            <span>Discount (SILVER10 - 10%)</span>
+            <span id="cart-discount">-$0.00</span>
+          </div>
+          <div class="total-line muted">
+            <span>Express Courier</span>
+            <span id="cart-shipping" class="val-strong">Free</span>
+          </div>
+          <div class="total-line grand">
+            <span>Total</span>
+            <span id="cart-total">$0.00</span>
+          </div>
+        </div>
+
+        <button type="button" id="checkout-btn" class="btn-solid checkout-full-btn">
+          Complete Order
+        </button>
+      </div>
+    </aside>
+  </div>
