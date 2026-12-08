@@ -1,0 +1,205 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+  .dashboard-wrapper {
+    display: flex;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    gap: 1.5rem;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .dash-sidebar {
+    width: 220px;
+    background-color: #171717;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    padding: 1.25rem 0.9rem;
+    flex-shrink: 0;
+    height: fit-content;
+  }
+
+  .dash-sidebar h2 {
+    font-size: 1.05rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    padding-left: 0.6rem;
+  }
+
+  .dash-sidebar a {
+    display: block;
+    color: #a3a3a3;
+    text-decoration: none;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+  }
+
+  .dash-sidebar a:hover,
+  .dash-sidebar a.active {
+    background-color: #262626;
+    color: #ffffff;
+  }
+
+  .dash-main {
+    flex: 1;
+  }
+
+  .dash-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #171717;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .dash-topbar h1 {
+    font-size: 1.25rem;
+    color: #ffffff;
+  }
+
+  .dash-topbar span {
+    font-size: 0.88rem;
+    color: #a3a3a3;
+  }
+
+  .dash-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .dash-card {
+    background-color: #171717;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+  }
+
+  .dash-card p {
+    font-size: 0.85rem;
+    color: #a3a3a3;
+    margin-bottom: 0.4rem;
+  }
+
+  .dash-card h3 {
+    font-size: 1.4rem;
+    color: #ffffff;
+  }
+
+  .dash-panel {
+    background-color: #171717;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .dash-panel h2 {
+    font-size: 1.05rem;
+    color: #ffffff;
+    margin-bottom: 0.9rem;
+  }
+
+  .dash-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .dash-panel th,
+  .dash-panel td {
+    text-align: left;
+    padding: 0.7rem 0.5rem;
+    border-bottom: 1px solid #262626;
+    color: #e5e5e5;
+  }
+
+  .dash-panel th {
+    color: #a3a3a3;
+    font-weight: 500;
+  }
+
+  @media (max-width: 720px) {
+    .dashboard-wrapper {
+      flex-direction: column;
+    }
+    .dash-sidebar {
+      width: 100%;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="dashboard-wrapper">
+  <aside class="dash-sidebar">
+    <h2>Dashboard</h2>
+    <a href="#" class="active">Overview</a>
+    <a href="#">Profile</a>
+    <a href="#">Orders</a>
+    <a href="#">Settings</a>
+  </aside>
+
+  <section class="dash-main">
+    <div class="dash-topbar">
+      <h1>Welcome back, {{ request.user.username|default:"User" }}</h1>
+      <span>{{ request.user.email|default:"user@example.com" }}</span>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-card">
+        <p>Total Orders</p>
+        <h3>24</h3>
+      </div>
+      <div class="dash-card">
+        <p>Pending</p>
+        <h3>3</h3>
+      </div>
+      <div class="dash-card">
+        <p>Balance</p>
+        <h3>$420</h3>
+      </div>
+    </div>
+
+    <div class="dash-panel">
+      <h2>Recent Activity</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Account Login</td>
+            <td>Dec 08, 2026</td>
+            <td>Completed</td>
+          </tr>
+          <tr>
+            <td>Order #1042</td>
+            <td>Dec 05, 2026</td>
+            <td>Delivered</td>
+          </tr>
+          <tr>
+            <td>Profile Update</td>
+            <td>Dec 01, 2026</td>
+            <td>Saved</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

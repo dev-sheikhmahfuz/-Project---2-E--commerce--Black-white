@@ -1,15 +1,29 @@
 import random
 from django.conf import settings
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model , login as auth_login,authenticate
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 from .models import Profile
+from django.contrib import messages
 
 User = get_user_model()
 
 # Create your views here.
 def login(request):
-    return render(request, 'auth/login.html')
+    if request.method == "POST":
+        u_name = request.POST.get('username')
+        pass_v = request.POST.get('password')
+
+        user = authenticate(request,username = u_name, password = pass_v )
+        if user is not None:
+            auth_login(request,user)
+            return redirect('dashboard')
+
+        else:
+            return redirect('login')
+
+
+    return render(request, 'auth/login2.html')
 
 
 def sign_up(request):
@@ -71,3 +85,6 @@ def otp_succes(request):
 
 def otp_error(request):
     return render(request,'auth/otp_error.html')
+
+def dashboard(request):
+    return render(request,'dashboard/dashboard.html')
