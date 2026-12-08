@@ -6,7 +6,7 @@
     <div class="container">
       <div class="nav-bar">
         <!-- Brand Logo -->
-        <a href="#" class="brand-logo">
+        <a href="{% url 'home' %}" class="brand-logo">
           <span class="logo-ring">
             <span class="logo-core"></span>
           </span>
@@ -18,11 +18,11 @@
 
         <!-- Desktop Category Navigation -->
         <nav class="nav-pill-group" aria-label="Categories">
-            <a href="{% url 'home' %}" class="nav-cat-btn">All</a>
+            <a href="{% url 'home' %}" class="nav-cat-btn">Home</a>
             <a href="{% url 'product' %}" class="nav-cat-btn">All Products</a>
-            <a href="{% url 'home'%}" class="nav-cat-btn">Wearables</a>
+            <a href="" class="nav-cat-btn">Wearables</a>
             <a href="{% url 'contact'%}" class="nav-cat-btn">Contact Us</a>
-            <a href="{% url 'auth'%}" class="nav-cat-btn">Login</a>
+            <a href="{% url 'login'%}" class="nav-cat-btn">Login</a>
         </nav>
         <!-- Search, Theme Toggle, Wishlist & Cart -->
         <div class="nav-actions">

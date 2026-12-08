@@ -1,0 +1,48 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Invalid OTP — AETHER{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/otp_error.css' %}" />
+{% endblock %}
+
+{% block body %}
+<section class="error-wrapper">
+  <div class="ambient-orb orb-top-left"></div>
+  <div class="ambient-orb orb-bottom-right"></div>
+  <div class="architectural-grid"></div>
+
+  <div class="error-container">
+    <div class="liquid-error-card">
+      <div class="status-badge">
+        <span class="error-dot"></span>
+        <span>AETHER ID // VERIFICATION FAILED</span>
+      </div>
+
+      <div class="error-icon-box" aria-hidden="true">
+        <svg class="cross-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </div>
+
+      <h1 class="error-title silver-gradient-text">OTP Not Match</h1>
+      <p class="error-subtitle">
+        OTP not match, enter valid OTP. Please check your email and try again.
+      </p>
+
+      <a href="{% url 'verify_otp' %}" class="retry-btn">
+        <span>Enter Valid OTP</span>
+        <svg class="arrow-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+
+      <div class="footer-link">
+        <a href="{% url 'sign_up' %}" class="inline-link">Back to Sign Up</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

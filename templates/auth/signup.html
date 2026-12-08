@@ -1,0 +1,195 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Create Account — AETHER{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/signup.css' %}" />
+{% endblock %}
+
+{% block body %}
+<section class="signup-wrapper">
+  <!-- Ambient Chrome Orbs & Architectural Grid -->
+  <div class="ambient-orb orb-top-left"></div>
+  <div class="ambient-orb orb-bottom-right"></div>
+  <div class="architectural-grid"></div>
+
+  <div class="signup-container">
+    <div class="liquid-auth-card">
+      <!-- Header -->
+      <div class="auth-header">
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          <span>AETHER ID // REGISTRATION</span>
+        </div>
+        <h1 class="auth-title silver-gradient-text">Create Account</h1>
+        <p class="auth-subtitle">Join the private archive for priority drops, order telemetry, and saved objects.</p>
+      </div>
+
+      <!-- Django Messages / Server Errors -->
+      {% comment %} {% if messages %}
+        <div class="django-alerts">
+          {% for message in messages %}
+            <div class="alert-item alert-{{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %} {% endcomment %}
+
+      {% comment %} {% if form.errors %}
+        <div class="django-alerts">
+          <div class="alert-item alert-error">
+            Please correct the highlighted fields below to continue.
+          </div>
+        </div>
+      {% endif %} {% endcomment %}
+
+      <!-- Sign-Up Form -->
+      <form method="POST" action="" id="signup-form" class="auth-form">
+        {% csrf_token %}
+
+        
+      <!-- First Name & Last Name (2 columns) -->
+        <div class="form-row-grid">
+          <div class="form-group">
+            <label for="first_name" class="form-label">First Name</label>
+            <input
+              type="text"
+              id="first_name"
+              name="first_name"
+              value="{{ form.first_name.value|default:'' }}"
+              placeholder="Dev"
+              class="glass-input"
+              required
+            />
+            <span class="field-error" id="error-first_name">{{ form.first_name.errors.0 }}</span>
+          </div>
+
+          <div class="form-group">
+            <label for="last_name" class="form-label">Last Name</label>
+            <input
+              type="text"
+              id="last_name"
+              name="last_name"
+              value="{{ form.last_name.value|default:'' }}"
+              placeholder="Mahfuz"
+              class="glass-input"
+              required
+            />
+            <span class="field-error" id="error-last_name">{{ form.last_name.errors.0 }}</span>
+          </div>
+        </div>
+
+        <!-- Username (Full width like Password, or shorter via .form-group--short) -->
+        <div class="form-group form-group--username">
+          <label for="username" class="form-label">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            value="{{ form.username.value|default:'' }}"
+            placeholder="devmahfuz"
+            class="glass-input"
+            required
+          />
+          <span class="field-error" id="error-username">{{ form.username.errors.0 }}</span>
+        </div>
+
+        <!-- Email Address -->
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="{{ form.email.value|default:'' }}"
+            placeholder="name@domain.com"
+            class="glass-input"
+            required
+          />
+          <span class="field-error" id="error-email">{{ form.email.errors.0 }}</span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password1" class="form-label">Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password1"
+              name="password1"
+              placeholder="Minimum 8 characters"
+              class="glass-input has-toggle"
+              required
+            />
+            <button type="button" class="toggle-password-btn" data-target="password1" aria-label="Toggle password visibility">
+              <svg class="eye-icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+          </div>
+          <!-- Password Strength Meter -->
+          <div class="strength-meter">
+            <div class="strength-bar-track">
+              <div id="strength-bar-fill" class="strength-bar-fill"></div>
+            </div>
+            <span id="strength-label" class="strength-label">Enter password</span>
+          </div>
+          <span class="field-error" id="error-password1">{{ form.password1.errors.0 }}</span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="password2" class="form-label">Confirm Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password2"
+              name="password2"
+              placeholder="Re-enter password"
+              class="glass-input has-toggle"
+              required
+            />
+            <button type="button" class="toggle-password-btn" data-target="password2" aria-label="Toggle confirm password visibility">
+              <svg class="eye-icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+          </div>
+          <span class="field-error" id="error-password2">{{ form.password2.errors.0 }}</span>
+        </div>
+
+        <!-- Terms Checkbox -->
+        <div class="checkbox-group">
+          <label class="custom-checkbox">
+            <input type="checkbox" id="terms" name="terms" required />
+            <span class="checkmark"></span>
+            <span class="checkbox-text">
+              I agree to the <a href="#" class="inline-link">Terms of Service</a> and <a href="#" class="inline-link">Privacy Policy</a>.
+            </span>
+          </label>
+          <span class="field-error" id="error-terms"></span>
+        </div>
+
+        <!-- Submit CTA -->
+        <button type="submit" id="signup-submit-btn" class="submit-btn">
+          <span>Initialize Account</span>
+          <svg class="arrow-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </form>
+
+      <!-- Footer Redirect -->
+      <div class="auth-footer">
+        <p>Already registered? <a href="{% url 'login' %}" class="inline-link font-medium">Sign in to AETHER</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/signup.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Verified — AETHER{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/otp_succes.css' %}" />
+{% endblock %}
+
+{% block body %}
+<section class="success-wrapper">
+  <!-- Ambient Orbs & Grid -->
+  <div class="ambient-orb orb-top-left"></div>
+  <div class="ambient-orb orb-bottom-right"></div>
+  <div class="architectural-grid"></div>
+  <div class="pointer-light" id="pointerLight"></div>
+
+  <div class="success-container">
+    <div class="liquid-success-card success-tint" id="successCard">
+      <!-- Status Badge -->
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        <span>AETHER ID // ACCESS GRANTED</span>
+      </div>
+
+      <!-- Animated Stage (Vault + Checkmark + Ripples + Confetti) -->
+      <div class="stage">
+        <div class="success-wrap active" id="successWrap">
+          <div class="success-flash"></div>
+          <div class="bubble"></div>
+          <div class="bubble" style="animation-delay: 0.25s;"></div>
+          <div class="bubble" style="animation-delay: 0.5s;"></div>
+
+          <div class="success-vault">
+            <svg class="checkmark" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+
+          <div class="success-badge">Verified</div>
+        </div>
+      </div>
+
+      <!-- Heading & Subtitle -->
+      <h1 class="success-title silver-gradient-text">Account Verified</h1>
+      <p class="success-subtitle">
+        Your AETHER identity has been confirmed. Redirecting to login in
+        <strong id="redirectTimer" class="timer-highlight">4</strong> seconds…
+      </p>
+
+      <!-- Progress Bar -->
+      <div class="redirect-progress-track">
+        <div class="redirect-progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Instant Login Button -->
+      <a href="{% url 'login' %}" id="loginRedirectBtn" class="submit-btn">
+        <span>Continue to Login</span>
+        <svg class="arrow-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const LOGIN_URL = "{% url 'login' %}";
+</script>
+<script src="{% static 'js/otp_succes.js' %}"></script>
+{% endblock %}
